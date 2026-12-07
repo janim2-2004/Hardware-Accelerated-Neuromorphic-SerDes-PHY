@@ -1,0 +1,18 @@
+[lock] Alexander              coarse+MMCM  {'runs': 100, 'failed': 0, 'median': 638.0, 'p95': 989.4499999999999, 'max': 1026.0}
+[lock] Alexander              MMCM-only    {'runs': 100, 'failed': 0, 'median': 936.0, 'p95': 1762.8, 'max': 1909.0}
+[lock] SNN hand-set (= run1)  coarse+MMCM  {'runs': 100, 'failed': 0, 'median': 95.0, 'p95': 95.0, 'max': 95.0}
+[lock] SNN hand-set (= run1)  MMCM-only    {'runs': 100, 'failed': 0, 'median': 128.0, 'p95': 813.1, 'max': 942.0}
+[lock] SNN trained (run2)     coarse+MMCM  {'runs': 100, 'failed': 0, 'median': 95.0, 'p95': 95.0, 'max': 95.0}
+[lock] SNN trained (run2)     MMCM-only    {'runs': 100, 'failed': 0, 'median': 128.0, 'p95': 813.1, 'max': 942.0}
+  (47 s)
+[ber] Alexander              margin 0.491 UI -> BER 1e-9 at RJ <= 0.0818 UI rms; measured: 0.03:0, 0.04:0, 0.05:0, 0.06:0, 0.07:0, 0.08:0, 0.09:0, 0.10:1, 0.11:3, 0.12:8, 0.13:23, 0.14:64, 0.16:1279
+[ber] SNN hand-set (= run1)  margin 0.375 UI -> BER 1e-9 at RJ <= 0.0626 UI rms; measured: 0.03:0, 0.04:0, 0.05:0, 0.06:0, 0.07:0, 0.08:2, 0.09:6, 0.10:18, 0.11:61, 0.12:139, 0.13:312, 0.14:578, 0.16:4485
+[ber] SNN trained (run2)     margin 0.366 UI -> BER 1e-9 at RJ <= 0.0610 UI rms; measured: 0.03:0, 0.04:0, 0.05:0, 0.06:0, 0.07:0, 0.08:3, 0.09:9, 0.10:27, 0.11:97, 0.12:223, 0.13:500, 0.14:881, 0.16:5078
+  (276 s)
+[jtol] Alexander              1000 Hz: 2.000, 3162 Hz: 1.359, 10000 Hz: 0.828, 31623 Hz: 0.734, 100000 Hz: 0.672, 316228 Hz: 0.711, 1000000 Hz: 0.727, 3162278 Hz: 0.758, 10000000 Hz: 0.805
+  (386 s)
+[jtol] SNN hand-set (= run1)  1000 Hz: 2.000, 3162 Hz: 1.055, 10000 Hz: 0.648, 31623 Hz: 0.617, 100000 Hz: 0.648, 316228 Hz: 0.641, 1000000 Hz: 0.555, 3162278 Hz: 0.516, 10000000 Hz: 0.602
+  (555 s)
+[jtol] SNN trained (run2)     1000 Hz: 2.000, 3162 Hz: 1.055, 10000 Hz: 0.648, 31623 Hz: 0.617, 100000 Hz: 0.641, 316228 Hz: 0.641, 1000000 Hz: 0.547, 3162278 Hz: 0.500, 10000000 Hz: 0.758
+  (726 s)
+done in 726 s; files in results/snn_vs_alexander

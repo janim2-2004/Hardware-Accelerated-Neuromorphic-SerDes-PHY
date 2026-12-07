@@ -101,7 +101,12 @@ class CDRLoop:
             cmd = self.lf.update(error, self.dco.ready(t))
             if cmd:
                 self.dco.command(t, cmd)
-            locked = False if acquiring else self.ld.update(error)
+            if acquiring:
+                locked = False
+            elif det.has_dead_band:
+                locked = self.ld.update(error, active=bool(np.any(window[1:] != window[:-1])))
+            else:
+                locked = self.ld.update(error)
 
             tr["error"][k] = error
             tr["dco_cmd"][k] = cmd

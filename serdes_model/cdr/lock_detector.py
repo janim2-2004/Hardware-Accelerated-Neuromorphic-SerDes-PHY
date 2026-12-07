@@ -17,18 +17,25 @@ class LockDetector:
 
     def reset(self) -> None:
         self._buf = np.zeros(self.window, dtype=np.int64) # ring buffer with size of window where the oldest value is the one that gets overwritten
+        self._act = np.zeros(self.window, dtype=bool)     # matching ring buffer of "this UI had timing info"
         self._idx = 0       
         self._filled = 0  # How many values have been written
         self._sum = 0     # Running total 
         self._nonzero = 0 # Running total
         self.locked = False
 
-    def update(self, error: int) -> bool:
+    def update(self, error: int, active: bool | None = None) -> bool:
+        """active: did this UI carry timing information? Defaults to error != 0 (right for Alexander).
+        A detector with a dead band passes "the window had a data transition" instead."""
+        if active is None:
+            active = error != 0
         old = int(self._buf[self._idx]) # the value falling out of the window
+        old_active = bool(self._act[self._idx])
 
         self._sum += error - old # accumulate the results (+1, -1, 0), add new value 'error' and drop old value 'old'
-        self._nonzero += (error != 0) - (old != 0)
+        self._nonzero += int(bool(active)) - int(old_active)
         self._buf[self._idx] = error
+        self._act[self._idx] = bool(active)
         self._idx = (self._idx + 1) % self.window
         self._filled = min(self._filled + 1, self.window)
 

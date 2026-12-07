@@ -9,6 +9,10 @@ import numpy as np
 
 class PhaseDetector(ABC):
     data_slot: int = 2 # Which slot carries the recovered bit once locked
+    # True for a detector that answers 0 when it is well aligned (e.g. the SNN: silent while the edge sits in
+    # gap A). The lock detector then counts data transitions as activity instead of non-zero answers, since a
+    # quiet detector would otherwise never reach min_transitions. Alexander leaves this False (unchanged).
+    has_dead_band: bool = False
 
     @abstractmethod
     def update(self, samples: np.ndarray) -> int:

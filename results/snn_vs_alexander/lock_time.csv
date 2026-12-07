@@ -1,0 +1,7 @@
+detector,scheme,flag_runs,flag_failed,flag_median,flag_p95,flag_max
+Alexander,coarse+MMCM,100,0,638.0,989.4499999999999,1026.0
+Alexander,MMCM-only,100,0,936.0,1762.8,1909.0
+SNN hand-set (= run1),coarse+MMCM,100,0,95.0,95.0,95.0
+SNN hand-set (= run1),MMCM-only,100,0,128.0,813.1,942.0
+SNN trained (run2),coarse+MMCM,100,0,95.0,95.0,95.0
+SNN trained (run2),MMCM-only,100,0,128.0,813.1,942.0

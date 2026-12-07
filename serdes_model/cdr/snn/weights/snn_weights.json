@@ -1,0 +1,21 @@
+{
+  "_about": "SNN phase-detector weights, rows = neurons (first n_early are 'early', rest 'late'), columns = gaps A,B,C,D. run1/run2 were copied from experiments/run{1,2}/best.pt on the snn-testing branch (commit d895648, Samer's training); handset is the hand-derived starting point from training/model.py.",
+  "handset": {
+    "n_early": 2, "n_late": 2, "threshold": 0.5, "leak": 0.0,
+    "weight": [[0, 1, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 0, 1]]
+  },
+  "run1": {
+    "n_early": 2, "n_late": 2, "threshold": 0.5, "leak": 0.0, "init": "handset", "best_epoch": 0, "val_loss": 0.157846599817276,
+    "weight": [[0.01729466, 0.8897895, -0.0170179, 0.06124212],
+               [0.11622425, 0.9823378, -0.02033458, -0.02355583],
+               [-0.0524959, -0.01098509, 0.02191456, 0.9325206],
+               [-0.06301254, 0.11449387, 0.06024806, 0.90456265]]
+  },
+  "run2": {
+    "n_early": 2, "n_late": 2, "threshold": 0.5, "leak": 0.0, "init": "random", "best_epoch": 3, "val_loss": 0.16181017458438873,
+    "weight": [[0.53217864, 0.67875624, 0.27535227, 0.08132054],
+               [0.49911565, 0.7954147, 0.5275168, 0.49509248],
+               [0.56125903, 0.65238273, 0.84191227, 0.16691525],
+               [0.33755058, 0.4986256, 0.21869469, 1.1338239]]
+  }
+}
