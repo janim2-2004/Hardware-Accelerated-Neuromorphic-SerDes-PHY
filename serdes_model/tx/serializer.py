@@ -4,9 +4,10 @@ In: bit array.  Out: EdgeStream (ideal edges at multiples of the UI).
 Params: ui_s, tx_ppm (TX clock error), t0 (start time).
 Hardware counterpart: OSERDES.
 
-The serializer records the times of the edges in the bit stream.  
-The first edge occurs at t0 + ui_s, and subsequent edges occur at t0 + (i+1)*ui_s for each bit where the current bit is different than the last bit (change in level).  
-The initial level is bits[0], and there is no edge at t0.
+Responsibility: turn a bit sequence into the times at which the line toggles.
+Bit i occupies [t0 + i*ui, t0 + (i+1)*ui). An edge sits at the start of bit i whenever
+bits[i] != bits[i-1]. The initial level is bits[0], so there is no edge at t0 itself.
+tx_ppm stretches the UI by (1 + tx_ppm*1e-6) to model a TX clock that is slightly off-frequency.
 """
 import numpy as np
 from serdes_model.common.signals import EdgeStream
