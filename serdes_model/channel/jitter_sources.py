@@ -2,7 +2,12 @@
 
 Hardware counterpart: M4 jitter injector (second, detuned MMCM or phase modulation of the TX MMCM).
 Units: amplitudes in UI unless stated; convert with cfg.ui_s.
+
+Implemented: SinusoidalJitter, RandomJitter, FrequencyOffset, JitterChain.
+Not yet implemented: DeterministicJitter (not needed for the first training run).
 """
+import numpy as np
+
 from serdes_model.common.signals import EdgeStream
 
 
@@ -12,7 +17,9 @@ class SinusoidalJitter:
         self.amp_ui, self.freq_hz, self.ui_s, self.phase = amp_ui, freq_hz, ui_s, phase
 
     def apply(self, edges: EdgeStream) -> EdgeStream:
-        raise NotImplementedError
+        t = edges.edge_times
+        dt = self.amp_ui * self.ui_s * np.sin(2 * np.pi * self.freq_hz * t + self.phase)
+        return edges.shifted(dt)
 
 
 class RandomJitter:
@@ -21,7 +28,9 @@ class RandomJitter:
         self.sigma_ui, self.ui_s, self.seed = sigma_ui, ui_s, seed
 
     def apply(self, edges: EdgeStream) -> EdgeStream:
-        raise NotImplementedError
+        rng = np.random.default_rng(self.seed)     # same seed -> same shifts, so runs are reproducible
+        dt = rng.normal(0.0, self.sigma_ui * self.ui_s, size=edges.n_edges)
+        return edges.shifted(dt)
 
 
 class FrequencyOffset:
@@ -30,7 +39,7 @@ class FrequencyOffset:
         self.ppm = ppm
 
     def apply(self, edges: EdgeStream) -> EdgeStream:
-        raise NotImplementedError
+        return edges.shifted(self.ppm * 1e-6 * edges.edge_times)
 
 
 class DeterministicJitter:

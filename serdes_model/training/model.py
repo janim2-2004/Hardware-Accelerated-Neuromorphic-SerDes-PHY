@@ -18,7 +18,7 @@ import torch.nn as nn
 
 from serdes_model.fixedpoint.qformat import QFormat
 # from serdes_model.training.quant import fake_quantize
-# from serdes_model.training.surrogate import spike_fn
+from serdes_model.training.surrogate import spike_fn
 
 N_IN = 4
 GAP_A, GAP_B, GAP_C, GAP_D = range(4)      # column order of the encoder output

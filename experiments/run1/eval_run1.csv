@@ -1,0 +1,26 @@
+condition,method,n_windows,accuracy,balanced_accuracy,recall_early,recall_hold,recall_late,wrong_way
+clean,always_hold,10000,0.6721,0.3333,0.0,1.0,0.0,0.0
+clean,transition_rule,10000,1.0,1.0,1.0,1.0,1.0,0.0
+clean,lookup_table (acc),10000,1.0,1.0,1.0,1.0,1.0,0.0
+clean,lookup_table (balanced),10000,1.0,1.0,1.0,1.0,1.0,0.0
+clean,snn: handset,10000,1.0,1.0,1.0,1.0,1.0,0.0
+mild,always_hold,10000,0.6976,0.3333,0.0,1.0,0.0,0.0
+mild,transition_rule,10000,0.9773,0.9614,0.9451,0.9907,0.9482,0.0
+mild,lookup_table (acc),10000,0.9774,0.9616,0.9451,0.9907,0.949,0.0
+mild,lookup_table (balanced),10000,0.9774,0.9616,0.9451,0.9907,0.949,0.0
+mild,snn: handset,10000,0.9773,0.9614,0.9451,0.9907,0.9482,0.0
+heavy,always_hold,10000,0.7737,0.3333,0.0,1.0,0.0,0.0
+heavy,transition_rule,10000,0.7618,0.5852,0.5162,0.8455,0.3939,0.0003
+heavy,lookup_table (acc),10000,0.7721,0.6348,0.5162,0.8443,0.5438,0.0206
+heavy,lookup_table (balanced),10000,0.7721,0.6348,0.5162,0.8443,0.5438,0.0206
+heavy,snn: handset,10000,0.7618,0.5852,0.5162,0.8455,0.3939,0.0003
+near_lock,always_hold,10000,1.0,1.0,,1.0,,0.0
+near_lock,transition_rule,10000,0.9864,0.9864,,0.9864,,0.0
+near_lock,lookup_table (acc),10000,0.9864,0.9864,,0.9864,,0.0
+near_lock,lookup_table (balanced),10000,0.9864,0.9864,,0.9864,,0.0
+near_lock,snn: handset,10000,0.9864,0.9864,,0.9864,,0.0
+out_of_range,always_hold,10000,0.653,0.3333,0.0,1.0,0.0,0.0
+out_of_range,transition_rule,10000,0.804,0.7088,0.5997,0.9083,0.6185,0.0013
+out_of_range,lookup_table (acc),10000,0.8289,0.77,0.6002,0.9032,0.8066,0.0326
+out_of_range,lookup_table (balanced),10000,0.8289,0.77,0.6002,0.9032,0.8066,0.0326
+out_of_range,snn: handset,10000,0.804,0.7088,0.5997,0.9083,0.6185,0.0013
