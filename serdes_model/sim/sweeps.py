@@ -12,7 +12,7 @@ from serdes_model.config import LinkConfig
 from serdes_model.sim.link import run_link
 
 
-def sweep(base: LinkConfig, n_bits: int = 20_000, detector=None, **grids) -> list:
+def sweep(base: LinkConfig, n_bits: int = 20_000, detector=None, detector_factory=None, **grids) -> list:
     """Example: sweep(LinkConfig(), rj_sigma_ui=[0.1, 0.2], sj_freq_hz=[1e5, 1e6]) -> 4 rows.
 
     Each keyword is a LinkConfig field name mapped to the values to try. With no grids, one run of `base`.
@@ -25,7 +25,8 @@ def sweep(base: LinkConfig, n_bits: int = 20_000, detector=None, **grids) -> lis
     rows = []
     for combo in itertools.product(*(grids[name] for name in names)):
         params = dict(zip(names, combo))
-        r = run_link(replace(base, **params), detector=detector, n_bits=n_bits)
+        det = detector_factory() if detector_factory else detector     # fresh detector per run
+        r = run_link(replace(base, **params), detector=det, n_bits=n_bits)
         rows.append({**params,
                      "errors": r["errors"], "bits_compared": r["bits_compared"], "ber": r["ber"],
                      "direct_errors": r["direct_errors"], "ber_direct": r["ber_direct"]})

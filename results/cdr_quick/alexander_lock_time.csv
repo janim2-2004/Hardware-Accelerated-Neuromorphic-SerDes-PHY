@@ -1,0 +1,5 @@
+scheme,ps_clk_mhz,flag_runs,flag_failed,flag_median,flag_p95,flag_max,true_runs,true_failed,true_median,true_p95,true_max
+coarse+MMCM,200.0,20,0,453.5,943.0,943.0,20,0,164.0,677.0,677.0
+coarse+MMCM,100.0,20,0,605.0,1377.0,1377.0,20,0,229.5,999.0,999.0
+MMCM-only,200.0,20,0,768.5,1758.05,1759.0,20,0,496.0,1467.4,1475.0
+MMCM-only,100.0,20,0,1110.5,2553.9,2571.0,20,0,735.5,2192.6,2204.0

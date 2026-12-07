@@ -7,6 +7,7 @@ STREAM_SAMPLER = 0      # sampler metastability (make_rng default)
 STREAM_TX = 1           # TX driver jitter
 STREAM_RJ = 2           # random jitter source
 STREAM_NOISE = 3        # threshold (voltage) noise
+STREAM_CDR = 4          # CDR random start phase
 
 
 def make_rng(seed: int, stream: int = 0) -> np.random.Generator:

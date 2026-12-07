@@ -8,6 +8,8 @@ import numpy as np
 
 
 class PhaseDetector(ABC):
+    data_slot: int = 2 # Which slot carries the recovered bit once locked
+
     @abstractmethod
     def update(self, samples: np.ndarray) -> int:
         """samples: one UI of oversampled bits (length = osr, uint8 0/1) plus any history the

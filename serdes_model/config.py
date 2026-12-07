@@ -49,9 +49,19 @@ class LinkConfig:
     # --- TX ---
     prbs_seed: int = 0                 # 0 -> all ones (LFSR state must never be 0)
     line_code: str = "none"            # "none" | "scrambler" | "8b10b"
-    tx_ppm: float = 0.0                # TX clock error in ppm
-    tx_rise_time_s: float = 0.0        # LVDS output 0-100% rise time
-    tx_jitter_sigma_ui: float = 0.0    # RMS TX random jitter, in UI
+
+    # --- CDR loop ---
+    ps_clk_hz: float = 200e6           # MMCM PSCLK (200 MHz needed for the 1000 UI lock target)
+    coarse_select: bool = True         # quarter-UI slot jump at startup before the MMCM takes over
+    coarse_window_ui: int = 32         # UIs of transitions to collect before the coarse jump
+    lf_kp: float = 1.0                 # loop filter proportional gain
+    lf_ki: float = 1 / 64              # loop filter integral gain (frequency tracking)
+    lf_acc_max: float = 4.0            # clamp on the phase accumulator
+    lf_int_max: float = 0.5            # clamp on the integrator
+    lock_window_ui: int = 64
+    lock_max_imbalance: int = 16       # threshold number for the the CDR unlocks/locks
+    lock_min_transitions: int = 16     # minimum number of transitions that must occue before the CDR can lock
+    init_phase_ui: float | None = None # None = random start phase from the seed
 
 
     @property

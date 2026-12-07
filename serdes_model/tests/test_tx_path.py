@@ -20,5 +20,5 @@ def test_ideal_tx_ber_zero(code):
 
 
 def test_ber_zero_with_rise_time_and_small_jitter():
-    data, out = recover(LinkConfig(tx_rise_time_s=2e-9, tx_jitter_sigma_ui=0.02), 8000)
+    data, out = recover(LinkConfig(tx_rise_time_s=2e-9, tx_jitter_sigma_s=0.8e-9), 8000)  # 0.02 UI at 25 Mbps
     assert np.array_equal(out, data)

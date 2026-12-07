@@ -15,6 +15,6 @@ def run_tx(cfg: LinkConfig, n_bits: int):
     the UI is one *line* bit."""
     data = PRBS(cfg.prbs_order, cfg.prbs_seed).next_bits(n_bits)
     line = LineEncoder(cfg.line_code).encode(data)
-    edges = serialize(line, cfg.ui_s, tx_ppm=cfg.tx_ppm)
-    drv = TxDriver(cfg.tx_rise_time_s, cfg.tx_jitter_sigma_ui * cfg.ui_s, seed=cfg.seed)
+    edges = serialize(line, cfg.ui_s, tx_ppm=cfg.freq_offset_ppm)
+    drv = TxDriver(cfg.tx_rise_time_s, cfg.tx_jitter_sigma_s, seed=cfg.seed)
     return data, line, drv.apply(edges)

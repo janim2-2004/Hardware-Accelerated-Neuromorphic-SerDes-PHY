@@ -40,3 +40,39 @@ def measure_ber(rx_bits: np.ndarray, prbs_order: int = 7):
     reference = PRBS(prbs_order, seed=state).next_bits(compared)
     errors = int(np.count_nonzero(reference != rx[prbs_order:]))
     return errors, compared, errors / compared
+
+def measure_ber_chunked(rx_bits: np.ndarray, prbs_order: int = 7, chunk: int = 2000):
+    """Like measure_ber, but re-syncs at the start of every chunk, as the RTL checker does after losing sync.
+
+    A CDR can skip or repeat a bit (a slip) during a coarse jump or a big phase move. measure_ber syncs only
+    once, so after one slip every later bit is a coin flip (~50% wrong). Here a slip costs at most one chunk.
+    Returns (errors, bits_compared, ber).
+    """
+    rx = np.asarray(rx_bits, dtype=np.uint8).ravel()
+    errors = compared = 0
+    for start in range(0, len(rx), chunk):
+        piece = rx[start:start + chunk]
+        if len(piece) <= 2 * prbs_order:
+            break
+        e, c, _ = measure_ber(piece, prbs_order)
+        errors, compared = errors + e, compared + c
+    if compared == 0:
+        raise ValueError("not enough bits to check")
+    return errors, compared, errors / compared
+
+def q_function(x):
+    """Gaussian tail probability P(N(0,1) > x)."""
+    from math import erfc, sqrt
+    return 0.5 * erfc(x / sqrt(2.0))
+
+
+def ber_from_margin(margin_ui: float, rj_sigma_ui: float, transition_density: float = 0.5) -> float:
+    """Extrapolated BER for a sample sitting margin_ui away from the nearest edge, with Gaussian RJ.
+
+    An error needs (a) an edge next to the sample, which happens with probability transition_density per side,
+    and (b) that edge to jitter past the sample, probability Q(margin / sigma). Two sides (the edge before and
+    after the sample) -> BER ~= 2 * density * Q(margin / sigma). Use it below the BER a simulation can count.
+    """
+    if rj_sigma_ui <= 0:
+        return 0.0
+    return 2.0 * transition_density * q_function(margin_ui / rj_sigma_ui)

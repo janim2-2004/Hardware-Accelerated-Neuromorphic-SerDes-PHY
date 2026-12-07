@@ -1,0 +1,26 @@
+[lock time] coarse+MMCM  PSCLK 200 MHz  flag: runs=100, failed=0, median=638, p95=989, max=1026  |  true: runs=100, failed=0, median=354, p95=702, max=751
+[lock time] coarse+MMCM  PSCLK 100 MHz  flag: runs=100, failed=0, median=877, p95=1395, max=1478  |  true: runs=100, failed=0, median=514, p95=1036, max=1110
+[lock time] MMCM-only    PSCLK 200 MHz  flag: runs=100, failed=0, median=936, p95=1763, max=1909  |  true: runs=100, failed=0, median=652, p95=1482, max=1624
+[lock time] MMCM-only    PSCLK 100 MHz  flag: runs=100, failed=0, median=1354, p95=2579, max=2785  |  true: runs=100, failed=0, median=969, p95=2214, max=2427
+  (23 s)
+[ppm] coarse+MMCM  max trackable = 275 ppm  (0:ok, 50:ok, 100:ok, 150:ok, 200:ok, 250:ok, 275:ok, 300:FAIL, 350:FAIL, 400:FAIL)
+[ppm] MMCM-only    max trackable = 275 ppm  (0:ok, 50:ok, 100:ok, 150:ok, 200:ok, 250:ok, 275:ok, 300:FAIL, 350:FAIL, 400:FAIL)
+  (28 s)
+[ber] sigma 0.05 UI: measured 0/298281 = 0.00e+00, extrapolated 3.31e-23 (margin 0.493 UI)
+[ber] sigma 0.06 UI: measured 0/298285 = 0.00e+00, extrapolated 1.32e-16 (margin 0.491 UI)
+[ber] sigma 0.07 UI: measured 0/298285 = 0.00e+00, extrapolated 1.24e-12 (margin 0.490 UI)
+[ber] sigma 0.08 UI: measured 0/298318 = 0.00e+00, extrapolated 4.89e-10 (margin 0.489 UI)
+[ber] sigma 0.09 UI: measured 0/298333 = 0.00e+00, extrapolated 3.05e-08 (margin 0.487 UI)
+[ber] sigma 0.10 UI: measured 1/298447 = 3.35e-06, extrapolated 5.72e-07 (margin 0.486 UI)
+[ber] sigma 0.11 UI: measured 3/298447 = 1.01e-05, extrapolated 5.14e-06 (margin 0.485 UI)
+[ber] sigma 0.12 UI: measured 8/298452 = 2.68e-05, extrapolated 2.74e-05 (margin 0.484 UI)
+[ber] sigma 0.13 UI: measured 23/298452 = 7.71e-05, extrapolated 1.01e-04 (margin 0.483 UI)
+[ber] sigma 0.14 UI: measured 64/298452 = 2.14e-04, extrapolated 2.87e-04 (margin 0.482 UI)
+[ber] sigma 0.16 UI: measured 1279/298454 = 4.29e-03, extrapolated 1.36e-03 (margin 0.480 UI)
+[ber] median locked margin 0.490 UI -> BER 1e-9 at RJ sigma <= 0.0816 UI rms
+  (76 s)
+[jtol] coarse+MMCM  1000 Hz: 2.000, 3162 Hz: 1.359, 10000 Hz: 0.828, 31623 Hz: 0.734, 100000 Hz: 0.672, 316228 Hz: 0.711, 1000000 Hz: 0.727, 3162278 Hz: 0.758, 10000000 Hz: 0.805
+  (182 s)
+[jtol] MMCM-only    1000 Hz: 2.000, 3162 Hz: 1.359, 10000 Hz: 0.836, 31623 Hz: 0.750, 100000 Hz: 0.727, 316228 Hz: 0.766, 1000000 Hz: 0.781, 3162278 Hz: 0.758, 10000000 Hz: 0.930
+  (289 s)
+done in 289 s; files in results/cdr_baseline

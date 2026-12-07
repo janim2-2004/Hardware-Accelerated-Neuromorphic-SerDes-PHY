@@ -45,11 +45,6 @@ def test_ideal_config_leaves_edges_untouched():
     assert r["rx_edges"].n_edges > 0 and r["ber"] == 0.0 and r["direct_errors"] == 0
 
 
-def test_cdr_is_still_not_implemented():
-    with pytest.raises(NotImplementedError):
-        run_link(BASE, detector=object(), n_bits=100)
-
-
 # ---------------- each impairment closes the eye where theory says ----------------
 def test_random_jitter_ber_matches_gaussian_tail():
     # A sample is wrong when its left edge slips late (or its right edge early) by more than 0.5 UI.

@@ -4,14 +4,16 @@ prbs -> (line_code) -> serializer -> tx_driver -> jitter/ISI/noise -> frontend -
 Out: dict with rx_bits, ber, traces. This is the single entry point used by sweeps and tests.
 Hardware counterpart: the whole single-board loopback test setup.
 
-Currently implemented:
-  PRBS -> serializer -> channel (TX driver, SJ, RJ, DJ, ppm offset, ISI, noise, RX front end)
-       -> free-running sampler -> deserializer -> BER checker.
-Optional line coding and the CDR loop are added in later steps.
+Two receivers:
+  detector=None   PRBS -> serializer -> channel -> free-running sampler (fixed mid-UI phase) -> deserializer -> BER
+  detector=PD     PRBS -> serializer -> channel -> CDRLoop(PD) -> deserializer -> re-syncing BER (after lock)
+Optional line coding is a later step.
 """
 import numpy as np
 
-from serdes_model.analysis.ber import measure_ber
+from serdes_model.analysis.ber import measure_ber, measure_ber_chunked
+from serdes_model.analysis.lock_time import lock_time_ui
+from serdes_model.cdr.cdr_loop import CDRLoop, expected_shift_ui
 from serdes_model.channel.chain import build_channel
 from serdes_model.config import LinkConfig
 from serdes_model.rx.deserializer import Deserializer
@@ -20,7 +22,7 @@ from serdes_model.tx.prbs import PRBS
 from serdes_model.tx.serializer import serialize
 
 
-def run_link(cfg: LinkConfig, detector=None, n_bits: int = 100_000) -> dict:
+def run_link(cfg: LinkConfig, detector=None, n_bits: int = 100_000, skip_ui: int | None = None) -> dict:
     """detector=None -> free-running (no CDR) receiver; otherwise a PhaseDetector for the CDR loop.
 
     Returns a dict with:
@@ -30,11 +32,12 @@ def run_link(cfg: LinkConfig, detector=None, n_bits: int = 100_000) -> dict:
       direct_errors, ber_direct    bit-for-bit mismatches against tx_bits (exact; no seed fragility, so use it
                                    for sweeps while the receiver is free-running and bits stay aligned)
       rx_edges              the EdgeStream the receiver saw (after every impairment)
-      traces                dict of per-sample arrays (currently the sample times)
+      traces                free-running: the sample times; CDR: the per-UI telemetry from CDRLoop.run
+    CDR runs also return locked (bool) and lock_time_ui (int or None).
+    skip_ui (CDR only): discard this many UIs before counting errors instead of waiting for the lock flag.
     """
-    # --- The CDR is a later build step: fail loudly instead of silently ignoring the detector. ---
     if detector is not None:
-        raise NotImplementedError("CDR loop is a later build step; use detector=None for the free-running RX")
+        return _run_link_cdr(cfg, detector, n_bits, skip_ui)
 
     ui = cfg.ui_s
 
@@ -69,4 +72,45 @@ def run_link(cfg: LinkConfig, detector=None, n_bits: int = 100_000) -> dict:
         "ber_direct": direct_errors / n_bits,
         "rx_edges": rx_edges,
         "traces": {"sample_times": sample_times},
+    }
+
+
+SETTLE_AFTER_LOCK_UI = 200      # extra UIs skipped after the lock flag rises before counting errors
+
+
+def _run_link_cdr(cfg: LinkConfig, detector, n_bits: int, skip_ui: int | None = None) -> dict:
+    """Closed-loop receiver: TX -> channel -> CDRLoop -> deserializer -> re-syncing BER checker.
+
+    Bits before lock (+ SETTLE_AFTER_LOCK_UI) are discarded. If the loop never locks, the second half of the
+    run is checked and `locked` is False. skip_ui overrides this with a fixed number of UIs to discard, for
+    tests like JTOL where heavy jitter can keep the lock flag low even though every bit is right.
+    A slip can shift rx bits against tx bits, so the direct comparison used by the free-running path
+    doesn't apply; direct_errors / ber_direct repeat the chunked checker.
+    """
+    ui = cfg.ui_s
+    tx_bits = PRBS(cfg.prbs_order).next_bits(n_bits + 4)          # +4: the grid can move up to 1 UI late
+    rx_edges = build_channel(cfg).apply(serialize(tx_bits, ui))
+    loop = CDRLoop(cfg, detector)
+    traces = loop.run(rx_edges, n_bits, shift_ui=expected_shift_ui(cfg, n_bits))
+
+    lt = lock_time_ui(traces["lock"], stable_window=cfg.lock_window_ui)
+    if skip_ui is not None:
+        start = skip_ui
+    else:
+        start = lt + SETTLE_AFTER_LOCK_UI if lt is not None else n_bits // 2
+    rx_bits = traces["rx_bit"][start:]
+    errors, compared, ber = measure_ber_chunked(rx_bits, cfg.prbs_order)
+    return {
+        "tx_bits": tx_bits[:n_bits],
+        "rx_bits": rx_bits,
+        "words": Deserializer(cfg.word_bits).deserialize(rx_bits),
+        "errors": errors,
+        "bits_compared": compared,
+        "ber": ber,
+        "direct_errors": errors,
+        "ber_direct": ber,
+        "rx_edges": rx_edges,
+        "locked": lt is not None,
+        "lock_time_ui": lt,
+        "traces": traces,
     }

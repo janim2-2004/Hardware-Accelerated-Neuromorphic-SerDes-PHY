@@ -1,0 +1,11 @@
+scheme,freq_hz,max_uipp
+coarse+MMCM,1000.0,2.0
+coarse+MMCM,10000.0,0.8125
+coarse+MMCM,100000.0,0.625
+coarse+MMCM,1000000.0,0.6875
+coarse+MMCM,10000000.0,0.75
+MMCM-only,1000.0,2.0
+MMCM-only,10000.0,0.8125
+MMCM-only,100000.0,0.6875
+MMCM-only,1000000.0,0.75
+MMCM-only,10000000.0,0.875
